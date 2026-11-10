@@ -30,7 +30,7 @@ PAGE_SIZE = 20
 OUTPUT = "sletat_tours.csv"
 # columns to keep in the output (empty list = keep all)
 KEEP_COLUMNS = [
-    "hotel_name", "stars", "room", "meal", "depart_from", "depart_to",
+    "hotel_name", "stars", "location", "room_en", "meal", "depart_from", "depart_to",
     "depart_date", "return_date", "nights",
     "price", "currency", "operator_name", "hotel_url",
 ]
@@ -135,7 +135,10 @@ def to_dataframe(rows, s=None):
 
 
 if __name__ == "__main__":
-    df = to_dataframe(scrape(SEARCH), SEARCH)
+    from translator import add_english_columns
+    df, failed = add_english_columns(to_dataframe(scrape(SEARCH), SEARCH))
+    if failed:
+        print(failed, "texts could not be translated - kept in Russian")
     if df.empty:
         print("No results - check the SEARCH settings.")
     else:
